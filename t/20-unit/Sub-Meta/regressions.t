@@ -48,11 +48,13 @@ subtest 'empty prototype' => sub {
     ok $source->has_prototype;
     Sub::Meta->new(sub => $code)->apply_meta($source);
     is prototype($code), '';
-    ok(Sub::Meta->new(sub => sub () {})->has_prototype);
+    my $nullary = sub () {};
+    ok(Sub::Meta->new(sub => $nullary)->has_prototype);
 };
 
 subtest 'apply without attributes' => sub {
-    my $target = Sub::Meta->new(sub => sub {});
+    my $code = sub {}; # Sub::Meta holds a weak reference
+    my $target = Sub::Meta->new(sub => $code);
     ok lives { $target->apply_meta(Sub::Meta->new(subname => 'f')) };
     is $target->subname, 'f';
 };
