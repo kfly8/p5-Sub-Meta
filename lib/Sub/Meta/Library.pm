@@ -74,7 +74,7 @@ sub remove {
 
     my $id = Scalar::Util::refaddr $sub;
     my ($stash, $subname) = Sub::Identify::get_code_info($sub);
-    delete $INDEX{$stash}{$subname};
+    delete $INDEX{$stash}{$subname} if ($INDEX{$stash}{$subname} // 0) == $id;
     return delete $INFO{$id}
 }
 
