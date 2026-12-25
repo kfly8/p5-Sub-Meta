@@ -93,10 +93,10 @@
          "web" : "https://github.com/kfly8/p5-Sub-Meta"
       }
    },
-   "version" : "v0.150.0",
+   "version" : "v0.151.0",
    "x_authority" : "cpan:KFLY",
    "x_contributors" : [
-      "Kenta Kobayashi <kentafly88@gmail.com>"
+      "kobaken <kentafly88@gmail.com>"
    ],
    "x_serialization_backend" : "JSON::PP version 4.16",
    "x_static_install" : 1

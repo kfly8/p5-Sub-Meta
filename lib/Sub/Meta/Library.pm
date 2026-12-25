@@ -3,7 +3,7 @@ use 5.024;
 use strict;
 use warnings;
 
-our $VERSION = "v0.150.0";
+our $VERSION = "v0.151.0";
 
 use Scalar::Util ();
 use Sub::Identify;
