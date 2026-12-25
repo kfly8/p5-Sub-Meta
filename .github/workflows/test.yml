@@ -10,5 +10,5 @@ jobs:
   test:
     uses: kfly8/cpan-workflows/.github/workflows/test.yml@3b24371bc4be629cc57968ecd1f0626b116e582f # v1.2.0
     with:
-      integration-modules: "Function::Parameters Function::Return Sub::WrapInType Sub::WrapInType::Attribute"
+      modules: "Function::Parameters Function::Return Sub::WrapInType Sub::WrapInType::Attribute"
       coverage: true
