@@ -68,4 +68,20 @@ subtest 'remove a replaced sub' => sub {
     Sub::Meta::Library->remove($new);
 };
 
+{
+    package Local::NoFallback;
+    use overload q{""} => sub { 'T' }, q{eq} => sub { "$_[0]" eq "$_[1]" }, fallback => 0;
+}
+
+{
+    my $type = bless {}, 'Local::NoFallback';
+    for my $spec ([ args => [$type] ], [ returns => $type ], [ returns => [$type] ]) {
+        my $meta = Sub::Meta->new(@$spec);
+        for my $method (qw(is_same_interface_inlined is_relaxed_same_interface_inlined)) {
+            my $src = eval { $meta->$method('$_[0]') };
+            ok defined $src, "$method of a type without overload fallback: $spec->[0]" or diag $@;
+        }
+    }
+}
+
 done_testing;

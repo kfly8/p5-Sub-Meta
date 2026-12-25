@@ -323,7 +323,7 @@ sub is_same_interface_inlined {
 
     push @src => sprintf("Scalar::Util::blessed(%s) && %s->isa('Sub::Meta')", $v, $v);
 
-    push @src => $self->has_subname ? sprintf('%s->has_subname && %s eq %s->subname', $v, B::perlstring($self->subname . ''), $v)
+    push @src => $self->has_subname ? sprintf('%s->has_subname && %s eq %s->subname', $v, B::perlstring(sprintf('%s', $self->subname)), $v)
                                     : sprintf('!%s->has_subname', $v);
 
     push @src => sprintf("'%s' eq %s->is_method", $self->is_method, $v);
@@ -345,7 +345,7 @@ sub is_relaxed_same_interface_inlined {
 
     push @src => sprintf("Scalar::Util::blessed(%s) && %s->isa('Sub::Meta')", $v, $v);
 
-    push @src => sprintf("%s eq %s->subname", B::perlstring($self->subname . ''), $v) if $self->has_subname;
+    push @src => sprintf("%s eq %s->subname", B::perlstring(sprintf('%s', $self->subname)), $v) if $self->has_subname;
 
     push @src => sprintf("'%s' eq %s->is_method", $self->is_method, $v);
 

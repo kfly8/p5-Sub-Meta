@@ -146,11 +146,11 @@ sub _eq_inlined {
         push @src => sprintf('ref %s eq "ARRAY"', $v);
         push @src => sprintf('%d == @{%s}', scalar @$type, $v);
         for (my $i = 0; $i < @$type; $i++) {
-            push @src => sprintf('%s eq %s->[%d]', B::perlstring($type->[$i] . ''), $v, $i);
+            push @src => sprintf('%s eq %s->[%d]', B::perlstring(sprintf('%s', $type->[$i])), $v, $i);
         }
     }
     else {
-        push @src => sprintf('defined %s && %s eq %s', $v, B::perlstring($type . ''), $v);
+        push @src => sprintf('defined %s && %s eq %s', $v, B::perlstring(sprintf('%s', $type)), $v);
     }
 
     return join "\n && ", @src;

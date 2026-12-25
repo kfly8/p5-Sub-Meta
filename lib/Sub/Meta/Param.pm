@@ -115,10 +115,10 @@ sub is_same_interface_inlined {
     my @src;
     push @src => sprintf("Scalar::Util::blessed(%s) && %s->isa('Sub::Meta::Param')", $v, $v);
 
-    push @src => $self->has_name ? sprintf('%s->has_name && %s eq %s->name', $v, B::perlstring($self->name . ''), $v)
+    push @src => $self->has_name ? sprintf('%s->has_name && %s eq %s->name', $v, B::perlstring(sprintf('%s', $self->name)), $v)
                                  : sprintf('!%s->has_name', $v);
 
-    push @src => $self->has_type ? sprintf('%s->has_type && %s eq %s->type', $v, B::perlstring($self->type . ''), $v)
+    push @src => $self->has_type ? sprintf('%s->has_type && %s eq %s->type', $v, B::perlstring(sprintf('%s', $self->type)), $v)
                                  : sprintf('!%s->has_type', $v);
 
     push @src => sprintf("'%s' eq %s->optional", $self->optional, $v);
@@ -134,9 +134,9 @@ sub is_relaxed_same_interface_inlined {
     my @src;
     push @src => sprintf("Scalar::Util::blessed(%s) && %s->isa('Sub::Meta::Param')", $v, $v);
 
-    push @src => sprintf("%s eq %s->name", B::perlstring($self->name . ''), $v) if $self->has_name;
+    push @src => sprintf("%s eq %s->name", B::perlstring(sprintf('%s', $self->name)), $v) if $self->has_name;
 
-    push @src => sprintf("%s eq (%s->type // '')", B::perlstring($self->type . ''), $v) if $self->has_type;
+    push @src => sprintf("%s eq (%s->type // '')", B::perlstring(sprintf('%s', $self->type)), $v) if $self->has_type;
 
     push @src => sprintf("'%s' eq %s->optional", $self->optional, $v);
 
