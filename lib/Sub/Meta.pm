@@ -1,9 +1,9 @@
 package Sub::Meta;
-use 5.010;
+use 5.024;
 use strict;
 use warnings;
 
-our $VERSION = "0.15";
+our $VERSION = "v0.150.0";
 
 use Carp ();
 use Scalar::Util ();

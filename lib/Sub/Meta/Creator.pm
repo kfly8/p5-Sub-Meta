@@ -2,7 +2,7 @@ package Sub::Meta::Creator;
 use strict;
 use warnings;
 
-our $VERSION = "0.15";
+our $VERSION = "v0.150.0";
 
 use List::Util ();
 use Sub::Meta;
