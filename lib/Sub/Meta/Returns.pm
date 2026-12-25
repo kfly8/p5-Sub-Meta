@@ -5,6 +5,7 @@ use warnings;
 
 our $VERSION = "v0.150.0";
 
+use B ();
 use Scalar::Util ();
 
 use overload
@@ -145,11 +146,11 @@ sub _eq_inlined {
         push @src => sprintf('ref %s eq "ARRAY"', $v);
         push @src => sprintf('%d == @{%s}', scalar @$type, $v);
         for (my $i = 0; $i < @$type; $i++) {
-            push @src => sprintf('"%s" eq %s->[%d]', $type->[$i], $v, $i);
+            push @src => sprintf('%s eq %s->[%d]', B::perlstring($type->[$i] . ''), $v, $i);
         }
     }
     else {
-        push @src => sprintf('defined %s && "%s" eq %s', $v, $type, $v);
+        push @src => sprintf('defined %s && %s eq %s', $v, B::perlstring($type . ''), $v);
     }
 
     return join "\n && ", @src;
